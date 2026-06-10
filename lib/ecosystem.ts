@@ -121,7 +121,7 @@ export function detectFeatures(t: TerrainData, flora: Placement[]): Discovery[] 
     }
   }
   peaks.sort((a, b) => b[2] - a[2]);
-  for (const [gx, gy] of peaks.slice(0, 3)) {
+  for (const [gx, gy] of peaks.slice(0, 5)) {
     const [wx, wz] = gridToWorld(t, gx, gy);
     found.push({
       id: `peak-${gx}-${gy}`,
@@ -141,7 +141,7 @@ export function detectFeatures(t: TerrainData, flora: Placement[]): Discovery[] 
     buckets.set(key, b);
   }
   const dense = [...buckets.values()].filter((b) => b.n > 60).sort((a, b) => b.n - a.n);
-  for (const b of dense.slice(0, 3)) {
+  for (const b of dense.slice(0, 5)) {
     found.push({
       id: `forest-${Math.round(b.x)}-${Math.round(b.z)}`,
       kind: 'forest',

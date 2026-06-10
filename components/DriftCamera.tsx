@@ -37,9 +37,9 @@ export default function DriftCamera() {
 
     angle.current += dtc * 0.06;
     const t = worldTime;
-    const radius = 78 + Math.sin(t * 0.05) * 22 + Math.sin(t * 0.13) * 8;
-    const height = 34 + Math.sin(t * 0.08) * 14 + Math.sin(t * 0.21) * 5;
-    const wobble = Math.sin(t * 0.17) * 6;
+    const radius = 110 + Math.sin(t * 0.05) * 32 + Math.sin(t * 0.13) * 12;
+    const height = 46 + Math.sin(t * 0.08) * 20 + Math.sin(t * 0.21) * 7;
+    const wobble = Math.sin(t * 0.17) * 9;
 
     const desired = new THREE.Vector3(
       center.current.x + Math.cos(angle.current) * radius,

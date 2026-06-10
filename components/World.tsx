@@ -21,10 +21,10 @@ export default function World() {
   const addDiscovery = useWorld((s) => s.addDiscovery);
 
   const world = useMemo(() => {
-    const terrain = generateTerrain(seed, 192, 220);
-    erode(terrain, { droplets: 45000 });
-    const flora = placeFlora(terrain, 3500);
-    const faunaSeeds = placeFaunaSeeds(terrain, 28);
+    const terrain = generateTerrain(seed, 256, 320);
+    erode(terrain, { droplets: 90000 });
+    const flora = placeFlora(terrain, 8000);
+    const faunaSeeds = placeFaunaSeeds(terrain, 55);
     const features = detectFeatures(terrain, flora);
     return { terrain, flora, faunaSeeds, features };
   }, [seed]);
@@ -37,11 +37,11 @@ export default function World() {
     <Canvas
       shadows
       dpr={[1, 1.75]}
-      camera={{ position: [80, 50, 80], fov: 50, near: 0.5, far: 1600 }}
+      camera={{ position: [110, 65, 110], fov: 50, near: 0.5, far: 2200 }}
       gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
     >
       <color attach="background" args={['#f3c08a']} />
-      <fog attach="fog" args={['#f3c08a', 120, 520]} />
+      <fog attach="fog" args={['#f3c08a', 160, 750]} />
 
       <directionalLight
         position={[120, 90, 60]}
@@ -51,10 +51,10 @@ export default function World() {
         shadow-mapSize={[2048, 2048]}
         shadow-camera-near={1}
         shadow-camera-far={500}
-        shadow-camera-left={-160}
-        shadow-camera-right={160}
-        shadow-camera-top={160}
-        shadow-camera-bottom={-160}
+        shadow-camera-left={-220}
+        shadow-camera-right={220}
+        shadow-camera-top={220}
+        shadow-camera-bottom={-220}
         shadow-bias={-0.0004}
       />
       <hemisphereLight args={['#bfe0ff', '#3a2e25', 0.55]} />
